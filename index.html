@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>鈴宮さつき｜仕事でAIを使いたい。でも、聞ける人がいない。</title>
+<meta name="description" content="鈴宮さつきは、合同会社Satisfactoryの架空の社員（AIで作ったキャラクター）です。ITが苦手だった元EC事務という設定で、AIの選び方と、AIに貼っていい情報をnoteに書いています。">
+<!-- 公開先が決まったら直す（https://satsuki.satisfactory.love/ は案） -->
+<link rel="canonical" href="https://satsuki.satisfactory.love/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://satsuki.satisfactory.love/">
+<meta property="og:title" content="鈴宮さつき｜仕事でAIを使いたい。でも、聞ける人がいない。">
+<meta property="og:description" content="鈴宮さつきは、合同会社Satisfactoryの架空の社員（AIで作ったキャラクター）です。ITが苦手だった元EC事務という設定で、AIの選び方と、AIに貼っていい情報をnoteに書いています。">
+<meta property="og:image" content="https://satsuki.satisfactory.love/img/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<style>
+  /*
+    決めたこと（第2版）
+    - 読む人：note で「この人だれ?」と思った、文系でITが苦手な会社員。通勤中にスマホで開く
+    - してほしいこと：10秒で誰か分かる → note を1本読みに行く（目立つボタンは「noteを読む」だけ）→ 素材があると知る
+    - 色：地は上着の水色 #eaf2f9、文字 #1d2a36／#4d5b68、線 #d3dfe9
+      アクセントはスカーフの緑 #13755c の1色だけ。「noteを読む」ボタンにだけ使う
+    - 文字：本文16px／行間1.8。h1 はスマホ26px（狭い画面では幅に合わせて縮む）、PC 48px。h2 22px（PC 28px）
+      文字はスマホで読み込みを待たせないよう、端末の標準のゴシック体を使う
+    - 余白：8の倍数（8・16・24・32・48・64・96）。角丸は4pxと8pxだけ
+    - 背景の机の絵（bg-desk.png）は使わない：絵の中に桃色から水色へのグラデーションがあり、
+      小物が画面の真ん中の帯にあるため、どの幅でも見出しかボタンに重なる。切り出すと意味のない飾りになる
+  */
+  :root {
+    --bg: #eaf2f9;
+    --text: #1d2a36;
+    --sub: #4d5b68;
+    --line: #d3dfe9;
+    --accent: #13755c;
+    --accent-dark: #0f604b;
+    --white: #fff;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--white);
+    color: var(--text);
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
+    font-size: 16px;
+    line-height: 1.8;
+    letter-spacing: 0.04em;
+    overflow-wrap: anywhere;
+  }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: var(--text); text-underline-offset: 4px; }
+  a:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+  h1, h2, p, dl, dd, figure { margin: 0; }
+  /* 改行してよい所をまとめる。1文字だけ次の行に落ちないように、意味の切れ目でだけ折り返す */
+  .nb { display: inline-block; }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  .read { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+
+  /* 送客ボタン：この1種類だけ。アクセント色もここだけ */
+  .btn {
+    display: block;
+    width: 100%;
+    max-width: 360px;
+    padding: 16px 24px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: var(--white);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+  }
+  .btn:hover { background: var(--accent-dark); }
+
+  /* 1. 最初の画面 ---------------------------------------- */
+  .hero { background: var(--bg); padding: 24px 0 32px; overflow: hidden; }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 168px;
+    grid-template-areas:
+      "title title"
+      "name  face"
+      "lead  lead"
+      "cta   cta";
+    column-gap: 16px;
+  }
+  /* スマホでは文字のまとまりをほどいて、名前の横に顔を置く */
+  .hero-copy { display: contents; }
+  .hero h1 {
+    grid-area: title;
+    margin-bottom: 24px;
+    /* 2行目「でも、聞ける人がいない。」(12字) が1行に収まる大きさ。最大26px */
+    font-size: min(26px, calc((100vw - 40px) / 12.8));
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+  }
+  .hero h1 .nb { display: block; }
+  .hero-name { grid-area: name; align-self: center; }
+  .hero-name .name {
+    white-space: nowrap;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.06em;
+  }
+  .hero-name .kana { font-size: 14px; color: var(--sub); line-height: 1.6; }
+  .hero-name .role { margin-top: 8px; font-size: 14px; line-height: 1.6; }
+  .hero-face {
+    grid-area: face;
+    width: 168px;
+    height: 200px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--white);
+  }
+  /* 立ち絵（正方形）から、顔と胸元までを切り出す */
+  .hero-face img {
+    width: 260px;
+    max-width: none;
+    margin: -4px 0 0 -46px;
+  }
+  .hero-lead { grid-area: lead; margin-top: 16px; font-size: 16px; line-height: 1.8; }
+  .hero-cta { grid-area: cta; margin-top: 24px; }
+
+  /* 共通の区画 ------------------------------------------- */
+  section.block { padding: 56px 0; }
+  section.block + section.block { border-top: 1px solid var(--line); }
+  h2 {
+    margin-bottom: 24px;
+    font-size: 22px;
+    line-height: 1.4;
+  }
+
+  /* 2. さつきについて */
+  .about-head { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+  .about-head img { width: 64px; height: 64px; border-radius: 50%; flex-shrink: 0; }
+  .about-head h2 { margin: 0; }
+  .profile { border-top: 1px solid var(--line); }
+  .profile div { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .profile dt { font-size: 14px; color: var(--sub); line-height: 1.6; }
+  .profile dd { line-height: 1.7; }
+  .about-note { margin-top: 24px; font-weight: 700; }
+
+  /* 3. 書いていること */
+  .list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .list li { border-bottom: 1px solid var(--line); }
+  .mags a {
+    display: block;
+    padding: 16px 0;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  /* 4. これまでの記事 */
+  .posts a { display: block; padding: 16px 0; text-decoration: none; }
+  .posts time {
+    display: block;
+    font-size: 14px;
+    color: var(--sub);
+    line-height: 1.6;
+    font-variant-numeric: tabular-nums;
+  }
+  .posts .title { line-height: 1.6; }
+  .posts .title .nb { text-decoration: underline; }
+  .posts .tag { display: block; margin-top: 4px; font-size: 14px; color: var(--sub); }
+  .more { margin-top: 24px; }
+  .first { margin-bottom: 32px; }
+  .first-label { font-size: 14px; color: var(--sub); }
+  .first-link { margin-top: 4px; font-size: 18px; font-weight: 700; line-height: 1.6; }
+  .first-link .nb, .mags a .nb { text-decoration: underline; }
+
+  /* 5. 素材 */
+  .assets { background: var(--bg); }
+  .asset-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .asset-grid img, .asset-wide img {
+    width: 100%;
+    background: var(--white);
+    border-radius: 8px;
+  }
+  .asset-grid img { aspect-ratio: 1 / 1; object-fit: contain; }
+  figcaption { margin-top: 8px; font-size: 14px; line-height: 1.5; color: var(--sub); }
+  .asset-grid figcaption { text-align: center; }
+  .asset-wide { margin-top: 24px; }
+  .asset-status {
+    margin-top: 32px;
+    padding: 16px;
+    border-radius: 8px;
+    background: var(--white);
+  }
+  .asset-status b { display: block; }
+  .asset-status p { font-size: 14px; color: var(--sub); }
+
+  /* 6. 最後のボタンと運営者 */
+  .closing { padding: 64px 0 56px; }
+  .closing-inner { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .closing-inner img { width: 96px; height: 96px; border-radius: 50%; margin-bottom: 16px; }
+  .closing h2 { margin-bottom: 24px; }
+  footer {
+    padding: 24px 0 40px;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+    color: var(--sub);
+    line-height: 1.7;
+  }
+
+  /* 幅360px未満の小さなスマホ：名前が折れないよう顔を少し小さく */
+  @media (max-width: 359px) {
+    .hero-grid { grid-template-columns: 1fr 128px; }
+    .hero-face { width: 128px; height: 152px; }
+    .hero-face img { width: 200px; margin: -4px 0 0 -36px; }
+    .hero-name .name { font-size: 24px; }
+  }
+
+  /* パソコン ---------------------------------------------- */
+  @media (min-width: 900px) {
+    .wrap { padding: 0 48px; }
+    .hero .wrap { max-width: 1360px; }
+    .hero { padding: 0; }
+    .hero-grid {
+      /* 立ち絵は画面幅の40%（最大600px）。残りに見出しの2行が収まる */
+      grid-template-columns: 1fr clamp(360px, 40vw, 600px);
+      grid-template-areas: "copy face";
+      column-gap: 48px;
+      min-height: 680px;
+    }
+    .hero-copy { display: block; grid-area: copy; align-self: center; padding: 64px 0; }
+    .hero h1 { font-size: clamp(28px, 3.3vw, 48px); line-height: 1.35; margin-bottom: 32px; }
+    .hero-name { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 16px; }
+    .hero-name .name { font-size: 32px; }
+    .hero-name .kana { font-size: 15px; }
+    .hero-name .role { flex-basis: 100%; margin-top: 4px; font-size: 15px; }
+    .hero-lead { margin-top: 24px; font-size: 18px; max-width: 30em; }
+    .hero-cta { margin-top: 32px; }
+    /* 立ち絵は大きく、画面の下の端にそろえて置く */
+    .hero-face {
+      width: auto;
+      height: auto;
+      align-self: end;
+      border-radius: 0;
+      background: none;
+      padding-top: 40px;
+    }
+    .hero-face img { width: 100%; margin: 0; }
+
+    section.block { padding: 96px 0; }
+    h2 { font-size: 28px; margin-bottom: 32px; }
+    .about-head img { width: 80px; height: 80px; }
+    .about-head { gap: 24px; margin-bottom: 32px; }
+    .profile div { display: grid; grid-template-columns: 8em 1fr; gap: 16px; padding: 16px 0; }
+    .profile dt { font-size: 15px; line-height: 1.7; }
+    .posts a { display: grid; grid-template-columns: 9em 1fr; gap: 16px; }
+    .posts time { font-size: 15px; line-height: 1.6; }
+    .asset-grid { gap: 16px; }
+    .closing { padding: 96px 0 80px; }
+  }
+</style>
+</head>
+<body>
+
+<main>
+  <!-- 1. 最初の画面：読者の悩み → 名前と顔 → ひとこと → note を読む -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1><span class="nb">仕事でAIを使いたい。</span><span class="nb">でも、聞ける人がいない。</span></h1>
+        <div class="hero-name">
+          <p class="name">鈴宮さつき</p>
+          <p class="kana">すずみや さつき</p>
+          <p class="role"><span class="nb">Satisfactoryの</span><span class="nb">架空の社員</span><br><span class="nb">（AIで作った</span><span class="nb">キャラクター）</span></p>
+        </div>
+        <p class="hero-lead"><span class="nb">ITが苦手だった</span><span class="nb">元EC事務の私が、</span><span class="nb">AIの選び方と、</span><span class="nb">AIに貼っていい</span><span class="nb">情報を、</span><span class="nb">AIと一緒に</span><span class="nb">書いています。</span></p>
+        <div class="hero-cta">
+          <a class="btn" target="_blank" rel="noopener" href="https://note.com/satsuki_satis">noteを読む</a>
+        </div>
+      </div>
+      <picture class="hero-face">
+        <source srcset="img/satsuki-portrait.webp" type="image/webp">
+        <img src="img/satsuki-portrait.png" width="800" height="800" fetchpriority="high" alt="ノートパソコンを抱えて笑顔の鈴宮さつき。栗色の髪に緑と黄色の髪飾り、水色の上着に緑のスカーフ">
+      </picture>
+    </div>
+  </section>
+
+  <!-- 2. さつきについて -->
+  <section class="block">
+    <div class="read">
+      <div class="about-head">
+        <img src="img/satsuki-icon.jpg" width="200" height="200" alt="" loading="lazy">
+        <h2><span class="nb">さつきって、</span><span class="nb">どんな人?</span></h2>
+      </div>
+      <dl class="profile">
+        <div><dt>名前</dt><dd>鈴宮さつき（すずみや さつき）</dd></div>
+        <div><dt>所属</dt><dd><span class="nb">合同会社Satisfactoryの</span><span class="nb">架空の社員</span><span class="nb">（AIで作ったキャラクター）</span></dd></div>
+        <div><dt>経歴の設定</dt><dd><span class="nb">元アパレルEC事務。</span><span class="nb">ITに苦手意識を</span><span class="nb">持ちながら、</span><span class="nb">AIを仕事で</span><span class="nb">使ってきた</span></dd></div>
+        <div><dt>好きなもの</dt><dd>占い（<a target="_blank" rel="noopener" href="https://note.com/satsuki_satis/n/ne9599a1f4165">占いアプリを作った記事</a>）</dd></div>
+      </dl>
+      <p class="about-note"><span class="nb">2026年12月からの</span><span class="nb">記事の体験談は、</span><span class="nb">社内で実際に</span><span class="nb">試したことを</span><span class="nb">もとにしています。</span><span class="nb">2025年の記事は、</span><span class="nb">いまとは違う</span><span class="nb">経歴の設定で</span><span class="nb">書いたものです。</span></p>
+    </div>
+  </section>
+
+  <!-- 3. 書いていること（マガジン3つ） -->
+  <section class="block">
+    <div class="read">
+      <h2>何を書いている?</h2>
+      <ul class="list mags">
+        <li><a target="_blank" rel="noopener" href="https://note.com/satsuki_satis/m/md85c54defb24"><span class="nb">結局どのAIを、</span><span class="nb">どの仕事に使う?</span></a></li>
+        <li><a target="_blank" rel="noopener" href="https://note.com/satsuki_satis/m/meebeb645aee8"><span class="nb">お客さんのデータ、</span><span class="nb">AIに入れていい?</span></a></li>
+        <li><a target="_blank" rel="noopener" href="https://note.com/satsuki_satis/m/m4d72c993c923">さつきの社内AI実験</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4. これまでの記事（8本） -->
+  <section class="block">
+    <div class="read">
+      <h2><span class="nb">どんな記事が</span><span class="nb">ある?</span></h2>
+      <div class="first">
+        <p class="first-label">はじめての方は、この1本から</p>
+        <p class="first-link"><a target="_blank" rel="noopener" href="https://note.com/satsuki_satis/n/ncc07e5347ba4"><span class="nb">結局どのAIを</span><span class="nb">使えばいい?&nbsp;</span><span class="nb">話題の順位より</span><span class="nb">先に見たい、</span><span class="nb">2つのこと</span></a></p>
+      </div>
+      <ol class="list posts">
+        <li><a target="_blank" rel="noopener" href="https://note.com/satsuki_satis/n/ne9599a1f4165">
+          <time datetime="2026-12-09">2026年12月9日</time>
+          <span><span class="title"><span class="nb">占い好きの私が、</span><span class="nb">四柱推命とタロットの</span><span class="nb">占いアプリを</span><span class="nb">Museで作ってみた</span></span></span>
+        </a></li>
+        <li><a target="_blank" rel="noopener" href="https://note.com/satsuki_satis/n/n26defc514ee9">
+          <time datetime="2026-12-08">2026年12月8日</time>
+          <span><span class="title"><span class="nb">AIで何でも作れるなら、</span><span class="nb">子どもは何を</span><span class="nb">学べばいい?</span></span></span>
+        </a></li>
+        <li><a target="_blank" rel="noopener" href="https://note.com/satsuki_satis/n/nbe8ba5efaf5d">
+          <time datetime="2026-12-07">2026年12月7日</time>
+          <span><span class="title"><span class="nb">今さら聞けない、</span><span class="nb">SEOとAIO・LLMO・GEOの違い。</span><span class="nb">本屋さんにたとえて</span><span class="nb">整理してみた</span></span></span>
+        </a></li>
+        <li><a target="_blank" rel="noopener" href="https://note.com/satsuki_satis/n/nee810872ca23">
+          <time datetime="2026-12-06">2026年12月6日</time>
+          <span><span class="title"><span class="nb">AI活用度チェック</span><span class="nb">作ってみた。</span><span class="nb">あなたの仕事は、</span><span class="nb">今どのステップ?</span></span></span>
+        </a></li>
+        <li><a target="_blank" rel="noopener" href="https://note.com/satsuki_satis/n/nd7fe3d637bd4">
+          <time datetime="2026-12-05">2026年12月5日</time>
+          <span><span class="title"><span class="nb">これ、AIに貼っても</span><span class="nb">大丈夫?&nbsp;</span><span class="nb">入れる前に</span><span class="nb">見たい3つのこと</span></span></span>
+        </a></li>
+        <li><a target="_blank" rel="noopener" href="https://note.com/satsuki_satis/n/ncc07e5347ba4">
+          <time datetime="2026-12-04">2026年12月4日</time>
+          <span><span class="title"><span class="nb">結局どのAIを</span><span class="nb">使えばいい?&nbsp;</span><span class="nb">話題の順位より</span><span class="nb">先に見たい、</span><span class="nb">2つのこと</span></span></span>
+        </a></li>
+        <li><a target="_blank" rel="noopener" href="https://note.com/satsuki_satis/n/nf463fdd90c71">
+          <time datetime="2026-12-04">2026年12月4日</time>
+          <span><span class="title"><span class="nb">1年ぶりの、</span><span class="nb">ごあいさつ。</span><span class="nb">これから</span><span class="nb">書きたいこと</span></span></span>
+        </a></li>
+        <li><a target="_blank" rel="noopener" href="https://note.com/satsuki_satis/n/n698228accbe3">
+          <time datetime="2025-12-03">2025年12月3日</time>
+          <span><span class="title"><span class="nb">プログラミングで</span><span class="nb">挫折した私が、</span><span class="nb">Gemini Canvasで</span><span class="nb">「自分専用アプリ」を</span><span class="nb">作って泣いた話</span></span><span class="tag">よく読まれた記事</span></span>
+        </a></li>
+      </ol>
+      <p class="more"><a target="_blank" rel="noopener" href="https://note.com/satsuki_satis">noteで記事の一覧を見る</a></p>
+    </div>
+  </section>
+
+  <!-- 5. 素材（条件は準備中。ダウンロードの導線は置かない） -->
+  <section class="block assets">
+    <div class="read">
+      <h2><span class="nb">さつきの絵、</span><span class="nb">使っていい?</span></h2>
+      <p><span class="nb">さつきの絵を、</span><span class="nb">素材として</span><span class="nb">置く予定です。</span></p>
+      <ul class="asset-grid">
+        <li><figure>
+          <img src="img/satsuki-chibi.jpg" width="640" height="640" alt="ミニキャラのさつきの全身" loading="lazy">
+          <figcaption>ミニキャラ</figcaption>
+        </figure></li>
+        <li><figure>
+          <img src="img/satsuki-yuru.jpg" width="640" height="640" alt="ゆるアニメ版のさつきの全身" loading="lazy">
+          <figcaption><span class="nb">ゆるアニメ版</span></figcaption>
+        </figure></li>
+        <li><figure>
+          <picture>
+            <source srcset="img/satsuki-portrait.webp" type="image/webp">
+            <img src="img/satsuki-portrait.png" width="800" height="800" alt="上半身の絵のさつき" loading="lazy">
+          </picture>
+          <figcaption>上半身の絵</figcaption>
+        </figure></li>
+      </ul>
+      <figure class="asset-wide">
+        <img src="img/satsuki-expressions.jpg" width="1200" height="800" alt="さつきの表情の一覧。笑顔、考える顔、驚いた顔、ウインクなど12種類" loading="lazy">
+        <figcaption>表情の一覧</figcaption>
+      </figure>
+      <div class="asset-status">
+        <b>使ってよい条件：準備中</b>
+        <p><span class="nb">条件が決まるまでは、</span><span class="nb">使うのを待ってください。</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 最後のボタン -->
+  <section class="closing">
+    <div class="read closing-inner">
+      <img src="img/satsuki-icon.jpg" width="200" height="200" alt="" loading="lazy">
+      <h2><span class="nb">AIの選び方か、</span><span class="nb">貼っていい情報か。</span><br><span class="nb">気になるほうから</span><span class="nb">1本どうぞ</span></h2>
+      <a class="btn" target="_blank" rel="noopener" href="https://note.com/satsuki_satis">noteを読む</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="read">
+    運営：合同会社Satisfactory<br>
+    <span class="nb">鈴宮さつきは、</span><span class="nb">合同会社Satisfactoryの</span><span class="nb">架空の社員</span><span class="nb">（AIで作ったキャラクター）です。</span>
+  </div>
+</footer>
+
+</body>
+</html>
