@@ -195,14 +195,22 @@
   figcaption { margin-top: 8px; font-size: 14px; line-height: 1.5; color: var(--sub); }
   .asset-grid figcaption { text-align: center; }
   .asset-wide { margin-top: 24px; }
-  .asset-status {
+  .asset-rules {
     margin-top: 32px;
     padding: 16px;
     border-radius: 8px;
     background: var(--white);
   }
-  .asset-status b { display: block; }
-  .asset-status p { font-size: 14px; color: var(--sub); }
+  .asset-rules b { display: block; }
+  .asset-rules ol { margin: 8px 0 0; padding-left: 1.5em; }
+  .asset-rules li + li { margin-top: 8px; }
+  .asset-rules li { line-height: 1.7; }
+  .dl { margin-top: 32px; }
+  .dl-label { font-size: 14px; color: var(--sub); }
+  .dl .list { margin-top: 8px; }
+  .dl a { display: block; padding: 12px 0; text-decoration: none; }
+  .dl .dl-name { font-weight: 700; text-decoration: underline; }
+  .dl .dl-meta { display: block; font-size: 14px; color: var(--sub); line-height: 1.6; }
 
   /* 6. 最後のボタンと運営者 */
   .closing { padding: 64px 0 56px; }
@@ -369,11 +377,11 @@
     </div>
   </section>
 
-  <!-- 5. 素材（条件は準備中。ダウンロードの導線は置かない） -->
+  <!-- 5. 素材（使ってよい条件は 2026-12-14 社長決定：机 SATSUKI-LP-ASSETS） -->
   <section class="block assets">
     <div class="read">
       <h2><span class="nb">さつきの絵、</span><span class="nb">使っていい?</span></h2>
-      <p><span class="nb">さつきの絵を、</span><span class="nb">素材として</span><span class="nb">置く予定です。</span></p>
+      <p><span class="nb">ここにある</span><span class="nb">さつきの絵は、</span><span class="nb">すべてAIで</span><span class="nb">作ったものです。</span><span class="nb">次の条件で、</span><span class="nb">素材として</span><span class="nb">使えます。</span></p>
       <ul class="asset-grid">
         <li><figure>
           <img src="img/satsuki-chibi.jpg" width="640" height="640" alt="ミニキャラのさつきの全身" loading="lazy">
@@ -395,9 +403,25 @@
         <img src="img/satsuki-expressions.jpg" width="1200" height="800" alt="さつきの表情の一覧。笑顔、考える顔、驚いた顔、ウインクなど12種類" loading="lazy">
         <figcaption>表情の一覧</figcaption>
       </figure>
-      <div class="asset-status">
-        <b>使ってよい条件：準備中</b>
-        <p><span class="nb">条件が決まるまでは、</span><span class="nb">使うのを待ってください。</span></p>
+      <div class="asset-rules">
+        <b>使ってよい条件</b>
+        <ol>
+          <li><span class="nb">個人でも、</span><span class="nb">仕事（商用）でも、</span><span class="nb">無料で使えます。</span></li>
+          <li><span class="nb">クレジット</span><span class="nb">「鈴宮さつき／Satisfactory」を</span><span class="nb">書いていただけると</span><span class="nb">嬉しいです。</span><span class="nb">書かなくても</span><span class="nb">使えます。</span></li>
+          <li><span class="nb">素材そのものを、</span><span class="nb">ほかの人に配ったり、</span><span class="nb">売ったりしないで</span><span class="nb">ください。</span></li>
+          <li><span class="nb">さつきが</span><span class="nb">言っていないことを</span><span class="nb">言わせる、</span><span class="nb">人を傷つける、</span><span class="nb">政治・宗教・アダルトに</span><span class="nb">使う。</span><span class="nb">この3つは</span><span class="nb">しないでください。</span></li>
+          <li><span class="nb">使うときは、</span><span class="nb">AIで作った素材だと</span><span class="nb">書いてください。</span></li>
+        </ol>
+      </div>
+      <div class="dl">
+        <p class="dl-label">ダウンロード</p>
+        <ul class="list">
+          <li><a href="img/satsuki-chibi.jpg" download="satsuki-chibi.jpg"><span class="dl-name">ミニキャラ</span><span class="dl-meta">JPG・640×640・70KB</span></a></li>
+          <li><a href="img/satsuki-yuru.jpg" download="satsuki-yuru.jpg"><span class="dl-name">ゆるアニメ版</span><span class="dl-meta">JPG・640×640・47KB</span></a></li>
+          <li><a href="img/satsuki-portrait.png" download="satsuki-portrait.png"><span class="dl-name">上半身の絵</span><span class="dl-meta">PNG・800×800・579KB</span></a></li>
+          <li><a href="img/satsuki-expressions.jpg" download="satsuki-expressions.jpg"><span class="dl-name">表情の一覧</span><span class="dl-meta">JPG・1200×800・268KB</span></a></li>
+          <li><a href="img/satsuki-icon.jpg" download="satsuki-icon.jpg"><span class="dl-name">アイコン</span><span class="dl-meta">JPG・200×200・17KB</span></a></li>
+        </ul>
       </div>
     </div>
   </section>
